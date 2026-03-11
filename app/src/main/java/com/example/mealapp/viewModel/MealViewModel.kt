@@ -32,8 +32,12 @@ class MealViewModel @Inject constructor(private val repository: MealRepository) 
             _mealState.value = MealState.Loading
             val result = repository.getMeals()
             _mealState.value = if (result.isSuccess) {
-                val meals = result.getOrNull() ?: emptyList()
-                MealState.Success(meals)
+                val meals = result.getOrNull()
+                if (meals != null) {
+                    MealState.Success(meals.meals)
+                } else {
+                    MealState.Error(result.exceptionOrNull()?.message ?: "Unknown error")
+                }
             } else {
                 MealState.Error(result.exceptionOrNull()?.message ?: "Unknown error")
             }

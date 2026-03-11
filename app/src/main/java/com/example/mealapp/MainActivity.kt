@@ -64,19 +64,19 @@ class MainActivity : ComponentActivity() {
 @Composable
 fun MealScreen(viewModel: MealViewModel, modifier: Modifier = Modifier) {
     Text("Meal Screen")
-    val state by viewModel.mealState.observeAsState(MealState.Loading)
+    val state1 by viewModel.mealState.observeAsState(MealState.Loading)
 
     Box(modifier = Modifier.fillMaxSize().padding(top = 16.dp),
         contentAlignment = Alignment.Center
     ) {
-        when(state) {
+        when(val state = state1) {
             is MealState.Loading -> CircularProgressIndicator()
             is MealState.Success -> {
                 LazyColumn(
                     contentPadding = PaddingValues(16.dp),
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
-                    items((state as MealState.Success).meals) { meal ->
+                    items(state.meals) { meal ->
                         MealItems(meal)
                     }
                 }
